@@ -2,12 +2,16 @@ import type { Cell, Tetromino } from "@/types/index.ts"
 import { BOARD_HEIGHT, BOARD_WIDTH } from "@/constants/tetrominos"
 
 export function createEmptyBoard(): Cell[][] {
-  return Array(BOARD_HEIGHT).fill(null).map(() =>
-    Array(BOARD_WIDTH).fill(null).map(() => ({
-      filled: false,
-      color: "",
-    }))
-  )
+  return Array(BOARD_HEIGHT)
+    .fill(null)
+    .map(() =>
+      Array(BOARD_WIDTH)
+        .fill(null)
+        .map(() => ({
+          filled: false,
+          color: "",
+        })),
+    )
 }
 
 export function lockPieceToBoard(piece: Tetromino, board: Cell[][]): Cell[][] {
@@ -21,10 +25,7 @@ export function lockPieceToBoard(piece: Tetromino, board: Cell[][]): Cell[][] {
         const boardX = piece.position.x + x
         const boardY = piece.position.y + y
 
-        if (
-          boardY >= 0 && boardY < BOARD_HEIGHT && boardX >= 0 &&
-          boardX < BOARD_WIDTH
-        ) {
+        if (boardY >= 0 && boardY < BOARD_HEIGHT && boardX >= 0 && boardX < BOARD_WIDTH) {
           newBoard[boardY][boardX] = {
             filled: true,
             color: piece.color,
@@ -37,7 +38,10 @@ export function lockPieceToBoard(piece: Tetromino, board: Cell[][]): Cell[][] {
   return newBoard
 }
 
-export function clearLines(board: Cell[][], level: number): {
+export function clearLines(
+  board: Cell[][],
+  level: number,
+): {
   newBoard: Cell[][]
   linesCleared: number
   scoreToAdd: number
@@ -57,10 +61,12 @@ export function clearLines(board: Cell[][], level: number): {
       }
 
       // Create empty top line
-      newBoard[0] = Array(BOARD_WIDTH).fill(null).map(() => ({
-        filled: false,
-        color: "",
-      }))
+      newBoard[0] = Array(BOARD_WIDTH)
+        .fill(null)
+        .map(() => ({
+          filled: false,
+          color: "",
+        }))
 
       y++ // Check the same line again as it's now filled with the line above
     }

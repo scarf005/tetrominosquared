@@ -4,7 +4,9 @@ import { BOARD_HEIGHT, BOARD_WIDTH } from "@/constants/tetrominos"
 export function rotateMatrix(matrix: boolean[][]): boolean[][] {
   const rows = matrix.length
   const cols = matrix[0].length
-  const rotated = Array(cols).fill(null).map(() => Array(rows).fill(false))
+  const rotated = Array(cols)
+    .fill(null)
+    .map(() => Array(rows).fill(false))
 
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -41,10 +43,7 @@ export function checkCollisionWithBoard(
   return false
 }
 
-export function checkCollisionBetweenPieces(
-  piece1: Tetromino,
-  piece2?: Tetromino | null,
-): boolean {
+export function checkCollisionBetweenPieces(piece1: Tetromino, piece2?: Tetromino | null): boolean {
   if (!piece2) return false
 
   for (let y1 = 0; y1 < piece1.shape.length; y1++) {
@@ -81,10 +80,7 @@ export function calculateGhostPosition(
 
   while (
     !checkCollisionWithBoard(piece, { x: ghostX, y: ghostY + 1 }, board) &&
-    !checkCollisionBetweenPieces(
-      { ...piece, position: { x: ghostX, y: ghostY + 1 } },
-      otherPiece,
-    )
+    !checkCollisionBetweenPieces({ ...piece, position: { x: ghostX, y: ghostY + 1 } }, otherPiece)
   ) {
     ghostY++
   }

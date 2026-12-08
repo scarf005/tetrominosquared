@@ -18,7 +18,7 @@ const KEY_MAPPING: Record<string, string> = {
   "→": "ArrowRight",
   "↓": "ArrowDown",
   "↑": "ArrowUp",
-  "Space": " ",
+  Space: " ",
 }
 
 // Create a mapping from keyboard events to piece actions
@@ -26,8 +26,7 @@ const keyActionMap = Object.entries(PIECE_IDS).reduce((map, [_, pieceId]) => {
   const metadata = PIECE_METADATA[pieceId as PieceId]
 
   Object.entries(metadata.controls).forEach(([action, controlKey]) => {
-    const eventKey = KEY_MAPPING[controlKey as string] ||
-      (controlKey as string).toLowerCase()
+    const eventKey = KEY_MAPPING[controlKey as string] || (controlKey as string).toLowerCase()
     map.set(eventKey, { pieceId, action })
   })
 
@@ -43,11 +42,10 @@ function handleKeyDown(event: KeyboardEvent) {
     event.preventDefault()
     return
   }
-  const key = event.key === "Shift"
-    ? `${
-      event.location === KeyboardEvent.DOM_KEY_LOCATION_LEFT ? "L" : "R"
-    }Shift`
-    : event.key
+  const key =
+    event.key === "Shift"
+      ? `${event.location === KeyboardEvent.DOM_KEY_LOCATION_LEFT ? "L" : "R"}Shift`
+      : event.key
 
   const keyAction = keyActionMap.get(key.toLowerCase())
   if (!keyAction) return
@@ -118,7 +116,7 @@ onUnmounted(() => {
 
 <template>
   <div class="tetris-game">
-    <div class="game-container" :class='{ "mobile-layout": isMobile }'>
+    <div class="game-container" :class="{ 'mobile-layout': isMobile }">
       <div class="board-container">
         <Board />
 
@@ -127,25 +125,11 @@ onUnmounted(() => {
           <div class="control-section left-section">
             <div class="piece-label blue-text">Blue Piece</div>
             <div class="direction-buttons">
-              <button
-                class="control-btn rotate-btn"
-                @click="rotate(PIECE_IDS.LEFT)"
-              >
-                ↻
-              </button>
-              <button class="control-btn" @click="moveLeft(PIECE_IDS.LEFT)">
-                ←
-              </button>
-              <button class="control-btn" @click="moveDown(PIECE_IDS.LEFT)">
-                ↓
-              </button>
-              <button class="control-btn" @click="moveRight(PIECE_IDS.LEFT)">
-                →
-              </button>
-              <button
-                class="control-btn hard-drop-btn blue-btn"
-                @click="hardDrop(PIECE_IDS.LEFT)"
-              >
+              <button class="control-btn rotate-btn" @click="rotate(PIECE_IDS.LEFT)">↻</button>
+              <button class="control-btn" @click="moveLeft(PIECE_IDS.LEFT)">←</button>
+              <button class="control-btn" @click="moveDown(PIECE_IDS.LEFT)">↓</button>
+              <button class="control-btn" @click="moveRight(PIECE_IDS.LEFT)">→</button>
+              <button class="control-btn hard-drop-btn blue-btn" @click="hardDrop(PIECE_IDS.LEFT)">
                 ⬇︎
               </button>
             </div>
@@ -155,21 +139,10 @@ onUnmounted(() => {
           <div class="control-section right-section">
             <div class="piece-label orange-text">Orange Piece</div>
             <div class="direction-buttons">
-              <button
-                class="control-btn rotate-btn"
-                @click="rotate(PIECE_IDS.RIGHT)"
-              >
-                ↻
-              </button>
-              <button class="control-btn" @click="moveLeft(PIECE_IDS.RIGHT)">
-                ←
-              </button>
-              <button class="control-btn" @click="moveDown(PIECE_IDS.RIGHT)">
-                ↓
-              </button>
-              <button class="control-btn" @click="moveRight(PIECE_IDS.RIGHT)">
-                →
-              </button>
+              <button class="control-btn rotate-btn" @click="rotate(PIECE_IDS.RIGHT)">↻</button>
+              <button class="control-btn" @click="moveLeft(PIECE_IDS.RIGHT)">←</button>
+              <button class="control-btn" @click="moveDown(PIECE_IDS.RIGHT)">↓</button>
+              <button class="control-btn" @click="moveRight(PIECE_IDS.RIGHT)">→</button>
               <button
                 class="control-btn hard-drop-btn orange-btn"
                 @click="hardDrop(PIECE_IDS.RIGHT)"
@@ -192,11 +165,7 @@ onUnmounted(() => {
           >
             {{ gameStore.gameOver ? "New Game" : "Restart" }}
           </button>
-          <button
-            class="btn"
-            @click="gameStore.togglePause"
-            :disabled="gameStore.gameOver"
-          >
+          <button class="btn" @click="gameStore.togglePause" :disabled="gameStore.gameOver">
             {{ gameStore.paused ? "Resume" : "Pause" }}
           </button>
         </div>

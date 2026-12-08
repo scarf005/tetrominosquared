@@ -7,7 +7,7 @@ const { isMobile } = useMobileDetection()
 </script>
 
 <template>
-  <div class="score-board" :class='{ "mobile-layout": isMobile }'>
+  <div class="score-board" :class="{ 'mobile-layout': isMobile }">
     <div class="score-item">
       <h3>Score</h3>
       <div class="score">{{ gameStore.score }}</div>
