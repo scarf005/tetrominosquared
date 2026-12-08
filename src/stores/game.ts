@@ -15,17 +15,8 @@ import {
   checkCollisionWithBoard,
   rotateMatrix,
 } from "@/utils/pieceUtils.ts"
-import {
-  clearLines,
-  createEmptyBoard,
-  lockPieceToBoard,
-} from "@/utils/boardUtils.ts"
-import {
-  COMPONENT_TYPES,
-  PIECE_IDS,
-  PIECE_METADATA,
-  type PieceId,
-} from "@/constants/pieces.ts"
+import { clearLines, createEmptyBoard, lockPieceToBoard } from "@/utils/boardUtils.ts"
+import { COMPONENT_TYPES, PIECE_IDS, PIECE_METADATA, type PieceId } from "@/constants/pieces.ts"
 
 export const useGameStore = defineStore("game", () => {
   // State
@@ -89,9 +80,7 @@ export const useGameStore = defineStore("game", () => {
       }
 
       // Get the other piece for collision detection
-      const otherPieceId = id === PIECE_IDS.LEFT
-        ? PIECE_IDS.RIGHT
-        : PIECE_IDS.LEFT
+      const otherPieceId = id === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
       const otherPiece = currentPieces.value.get(otherPieceId) ?? null
 
       positions.set(id, calculateGhostPosition(piece, otherPiece, board.value))
@@ -111,8 +100,10 @@ export const useGameStore = defineStore("game", () => {
       shape: TETROMINO_SHAPES[type],
       color: TETROMINO_COLORS[type],
       position: {
-        x: Math.floor(BOARD_WIDTH / 2) -
-          Math.floor(TETROMINO_SHAPES[type][0].length / 2) + metadata.offsetX,
+        x:
+          Math.floor(BOARD_WIDTH / 2) -
+          Math.floor(TETROMINO_SHAPES[type][0].length / 2) +
+          metadata.offsetX,
         y: 0,
       },
       rotation: 0,
@@ -167,17 +158,12 @@ export const useGameStore = defineStore("game", () => {
     nextPieces.value.set(pieceId, createRandomPiece(pieceId))
 
     // Get the other piece ID for collision checks
-    const otherPieceId = pieceId === PIECE_IDS.LEFT
-      ? PIECE_IDS.RIGHT
-      : PIECE_IDS.LEFT
+    const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
     const otherPiece = currentPieces.value.get(otherPieceId)
 
     // Ensure new piece doesn't overlap with existing piece
     const currentPiece = currentPieces.value.get(pieceId)
-    if (
-      currentPiece && otherPiece &&
-      checkCollisionBetweenPieces(currentPiece, otherPiece)
-    ) {
+    if (currentPiece && otherPiece && checkCollisionBetweenPieces(currentPiece, otherPiece)) {
       // Try to adjust horizontally if there's overlap
       if (currentPiece.position.x > BOARD_WIDTH / 2) {
         currentPiece.position.x -= pieceId === PIECE_IDS.LEFT ? 2 : -2
@@ -210,17 +196,11 @@ export const useGameStore = defineStore("game", () => {
     }
 
     // Get the other piece for collision checks
-    const otherPieceId = pieceId === PIECE_IDS.LEFT
-      ? PIECE_IDS.RIGHT
-      : PIECE_IDS.LEFT
+    const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
     const otherPiece = currentPieces.value.get(otherPieceId)
 
     // Check collision with board and other piece
-    const boardCollision = checkCollisionWithBoard(
-      piece,
-      newPosition,
-      board.value,
-    )
+    const boardCollision = checkCollisionWithBoard(piece, newPosition, board.value)
 
     const pieceCollision = checkCollisionBetweenPieces(
       { ...piece, position: newPosition },
@@ -248,9 +228,7 @@ export const useGameStore = defineStore("game", () => {
     if (!piece) return
 
     // Get the other piece for collision checks
-    const otherPieceId = pieceId === PIECE_IDS.LEFT
-      ? PIECE_IDS.RIGHT
-      : PIECE_IDS.LEFT
+    const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
     const otherPiece = currentPieces.value.get(otherPieceId) ?? null
 
     tryRotatePiece(piece, otherPiece, pieceId)
@@ -264,20 +242,14 @@ export const useGameStore = defineStore("game", () => {
     if (!piece) return
 
     // Get the other piece for collision checks
-    const otherPieceId = pieceId === PIECE_IDS.LEFT
-      ? PIECE_IDS.RIGHT
-      : PIECE_IDS.LEFT
+    const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
     const otherPiece = currentPieces.value.get(otherPieceId) ?? null
 
     performHardDrop(piece, otherPiece, pieceId)
   }
 
   // Helper for rotation - now operates on piece objects directly
-  function tryRotatePiece(
-    piece: Tetromino,
-    otherPiece: Tetromino | null,
-    pieceId: PieceId,
-  ) {
+  function tryRotatePiece(piece: Tetromino, otherPiece: Tetromino | null, pieceId: PieceId) {
     const currentRotation = piece.rotation
     const newRotation = (currentRotation + 1) % 4
 
@@ -308,10 +280,7 @@ export const useGameStore = defineStore("game", () => {
       // Check for collisions with both the board and the other piece
       if (
         !checkCollisionWithBoard(newPiece, testPosition, board.value) &&
-        !checkCollisionBetweenPieces(
-          { ...newPiece, position: testPosition },
-          otherPiece,
-        )
+        !checkCollisionBetweenPieces({ ...newPiece, position: testPosition }, otherPiece)
       ) {
         // This position works - apply the rotation and the position offset
         currentPieces.value.set(pieceId, {
@@ -325,20 +294,12 @@ export const useGameStore = defineStore("game", () => {
   }
 
   // Helper for hard drop - now operates on piece objects directly
-  function performHardDrop(
-    piece: Tetromino,
-    otherPiece: Tetromino | null,
-    pieceId: PieceId,
-  ) {
+  function performHardDrop(piece: Tetromino, otherPiece: Tetromino | null, pieceId: PieceId) {
     // Calculate the drop distance considering board and the other piece
     let dropY = piece.position.y
 
     while (
-      !checkCollisionWithBoard(
-        piece,
-        { x: piece.position.x, y: dropY + 1 },
-        board.value,
-      ) &&
+      !checkCollisionWithBoard(piece, { x: piece.position.x, y: dropY + 1 }, board.value) &&
       !checkCollisionBetweenPieces(
         { ...piece, position: { x: piece.position.x, y: dropY + 1 } },
         otherPiece,
@@ -354,10 +315,14 @@ export const useGameStore = defineStore("game", () => {
 
     // For hard drops, we only lock if it's hitting the board, not another piece
     if (
-      checkCollisionWithBoard(updatedPiece, {
-        x: updatedPiece.position.x,
-        y: updatedPiece.position.y + 1,
-      }, board.value)
+      checkCollisionWithBoard(
+        updatedPiece,
+        {
+          x: updatedPiece.position.x,
+          y: updatedPiece.position.y + 1,
+        },
+        board.value,
+      )
     ) {
       lockPiece(pieceId)
     }
@@ -378,16 +343,12 @@ export const useGameStore = defineStore("game", () => {
     }
 
     // Check if it would collide with the other piece
-    const otherPieceId = pieceId === PIECE_IDS.LEFT
-      ? PIECE_IDS.RIGHT
-      : PIECE_IDS.LEFT
+    const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
     const otherPiece = currentPieces.value.get(otherPieceId)
 
     if (
-      otherPiece && checkCollisionBetweenPieces(
-        { ...piece, position: newPosition },
-        otherPiece,
-      )
+      otherPiece &&
+      checkCollisionBetweenPieces({ ...piece, position: newPosition }, otherPiece)
     ) {
       // Check if the other piece itself can move down
       const otherNewPosition = {
@@ -421,9 +382,7 @@ export const useGameStore = defineStore("game", () => {
         // Reset counter (keep remainder for more accurate timing)
         pieceDropCounters.value.set(pieceId, newCount % intervalForPiece)
 
-        const otherPieceId = pieceId === PIECE_IDS.LEFT
-          ? PIECE_IDS.RIGHT
-          : PIECE_IDS.LEFT
+        const otherPieceId = pieceId === PIECE_IDS.LEFT ? PIECE_IDS.RIGHT : PIECE_IDS.LEFT
         const otherPiece = currentPieces.value.get(otherPieceId)
 
         const newPosition = {
@@ -431,11 +390,7 @@ export const useGameStore = defineStore("game", () => {
           y: piece.position.y + 1,
         }
 
-        const boardCollision = checkCollisionWithBoard(
-          piece,
-          newPosition,
-          board.value,
-        )
+        const boardCollision = checkCollisionWithBoard(piece, newPosition, board.value)
 
         const pieceCollision = checkCollisionBetweenPieces(
           { ...piece, position: newPosition },

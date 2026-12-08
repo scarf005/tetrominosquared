@@ -40,13 +40,7 @@ const displayBoard = computed(() => {
     const isRightPiece = pieceId === PIECE_IDS.RIGHT
     const isLeftPiece = pieceId === PIECE_IDS.LEFT
 
-    renderPieceAndGhost(
-      boardCopy,
-      piece,
-      ghostPosition,
-      isRightPiece,
-      isLeftPiece,
-    )
+    renderPieceAndGhost(boardCopy, piece, ghostPosition, isRightPiece, isLeftPiece)
   }
 
   return boardCopy
@@ -127,10 +121,7 @@ function renderPieceAndGhost(
         const boardX = position.x + x
         const boardY = position.y + y
 
-        if (
-          boardY >= 0 && boardY < boardCopy.length && boardX >= 0 &&
-          boardX < BOARD_WIDTH
-        ) {
+        if (boardY >= 0 && boardY < boardCopy.length && boardX >= 0 && boardX < BOARD_WIDTH) {
           boardCopy[boardY][boardX] = {
             filled: true,
             color,
@@ -156,34 +147,25 @@ onUnmounted(() => {
 
 <template>
   <div class="tetris-board" ref="boardRef">
-    <div
-      v-for="(row, rowIndex) in displayBoard"
-      :key="`row-${rowIndex}`"
-      class="board-row"
-    >
+    <div v-for="(row, rowIndex) in displayBoard" :key="`row-${rowIndex}`" class="board-row">
       <div
         v-for="(cell, cellIndex) in row"
         :key="`cell-${rowIndex}-${cellIndex}`"
         class="board-cell"
-        :class='
-          {
-            filled: cell.filled,
-            ghost: cell.isGhost,
-            trail: cell.isTrail,
-            active: cell.isActive,
-            "right-piece": cell.isRightPiece,
-            "left-piece": cell.isLeftPiece,
-          }
-        '
-        :style='
-          {
-            backgroundColor: cell.filled ? cell.color : "transparent",
-            width: `${cellSize}px`,
-            height: `${cellSize}px`,
-          }
-        '
-      >
-      </div>
+        :class="{
+          filled: cell.filled,
+          ghost: cell.isGhost,
+          trail: cell.isTrail,
+          active: cell.isActive,
+          'right-piece': cell.isRightPiece,
+          'left-piece': cell.isLeftPiece,
+        }"
+        :style="{
+          backgroundColor: cell.filled ? cell.color : 'transparent',
+          width: `${cellSize}px`,
+          height: `${cellSize}px`,
+        }"
+      ></div>
     </div>
   </div>
 </template>
@@ -236,13 +218,17 @@ onUnmounted(() => {
 .left-piece {
   border: 3px solid #3498db;
   /* Blue highlight for WASD piece */
-  box-shadow: 0 0 8px #3498db, inset 0 0 5px #3498db;
+  box-shadow:
+    0 0 8px #3498db,
+    inset 0 0 5px #3498db;
 }
 
 .right-piece {
   border: 3px solid #e67e22;
   /* Orange highlight for Arrow keys piece */
-  box-shadow: 0 0 8px #e67e22, inset 0 0 5px #e67e22;
+  box-shadow:
+    0 0 8px #e67e22,
+    inset 0 0 5px #e67e22;
 }
 
 @media (max-width: 768px) {

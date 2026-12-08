@@ -30,7 +30,7 @@ watch(isMobile, updateCellSize, { immediate: true })
 </script>
 
 <template>
-  <div class="next-pieces" :class='{ "mobile-layout": isMobile }'>
+  <div class="next-pieces" :class="{ 'mobile-layout': isMobile }">
     <div class="next-piece left-piece">
       <h3>Next <span class="blue-text">Blue</span></h3>
       <div class="piece-preview">
@@ -43,18 +43,15 @@ watch(isMobile, updateCellSize, { immediate: true })
             v-for="(cell, cellIndex) in row"
             :key="`cell1-${rowIndex}-${cellIndex}`"
             class="preview-cell"
-            :class='{ filled: cell, "left-preview": cell }'
-            :style='
-              {
-                backgroundColor: cell
-                  ? gameStore.nextPieces.get(PIECE_IDS.LEFT)?.color
-                  : "transparent",
-                width: `${cellSize}px`,
-                height: `${cellSize}px`,
-              }
-            '
-          >
-          </div>
+            :class="{ filled: cell, 'left-preview': cell }"
+            :style="{
+              backgroundColor: cell
+                ? gameStore.nextPieces.get(PIECE_IDS.LEFT)?.color
+                : 'transparent',
+              width: `${cellSize}px`,
+              height: `${cellSize}px`,
+            }"
+          ></div>
         </div>
       </div>
     </div>
@@ -71,18 +68,15 @@ watch(isMobile, updateCellSize, { immediate: true })
             v-for="(cell, cellIndex) in row"
             :key="`cell2-${rowIndex}-${cellIndex}`"
             class="preview-cell"
-            :class='{ filled: cell, "right-preview": cell }'
-            :style='
-              {
-                backgroundColor: cell
-                  ? gameStore.nextPieces.get(PIECE_IDS.RIGHT)?.color
-                  : "transparent",
-                width: `${cellSize}px`,
-                height: `${cellSize}px`,
-              }
-            '
-          >
-          </div>
+            :class="{ filled: cell, 'right-preview': cell }"
+            :style="{
+              backgroundColor: cell
+                ? gameStore.nextPieces.get(PIECE_IDS.RIGHT)?.color
+                : 'transparent',
+              width: `${cellSize}px`,
+              height: `${cellSize}px`,
+            }"
+          ></div>
         </div>
       </div>
     </div>

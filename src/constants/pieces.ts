@@ -4,7 +4,7 @@ export const PIECE_IDS = {
   RIGHT: "right",
 } as const
 
-export type PieceId = typeof PIECE_IDS[keyof typeof PIECE_IDS]
+export type PieceId = (typeof PIECE_IDS)[keyof typeof PIECE_IDS]
 
 // Piece metadata
 export const PIECE_METADATA = {
@@ -42,4 +42,4 @@ export const COMPONENT_TYPES = {
   GHOST: "ghost",
 } as const
 
-export type ComponentType = typeof COMPONENT_TYPES[keyof typeof COMPONENT_TYPES]
+export type ComponentType = (typeof COMPONENT_TYPES)[keyof typeof COMPONENT_TYPES]
